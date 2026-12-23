@@ -93,10 +93,10 @@ def main() -> int:
             token, chat_id = load_telegram_cfg()
             if token and chat_id:
                 msg = (
-                    "✅ *Đã bật tự động theo dõi đổi IP WiFi (5 phút/lần)*\n\n"
-                    f"IP công khai hiện tại: `{current_ip}`\n"
-                    "_(Chạm vào IP trên để copy nhanh. Khi nào WiFi đổi sang IP khác, "
-                    "mình sẽ nhắn báo ngay để bạn cập nhật vào Binance API Whitelist.)_"
+                    "✅ *WiFi public-IP watcher enabled (checks every 5 min)*\n\n"
+                    f"Current public IP: `{current_ip}`\n"
+                    "_(Tap the IP above to copy it. If your WiFi ever gets a different "
+                    "IP, I'll message you right away so you can update the Binance API Whitelist.)_"
                 )
                 ok = send_telegram(token, chat_id, msg)
                 log(f"INIT_NOTIFY: sent={ok}")
@@ -109,13 +109,13 @@ def main() -> int:
             log(f"CHANGE_NO_TG: {last_ip} -> {current_ip} (Telegram token/chat_id missing)")
             return 1
         msg = (
-            "⚠️ *CẢNH BÁO: WiFi VỪA ĐỔI IP CÔNG KHAI!*\n\n"
-            f"• IP cũ: `{last_ip}`\n"
-            f"• IP mới: `{current_ip}` _(chạm để copy)_\n\n"
-            "👉 *Cập nhật nhanh (15 giây):*\n"
-            "Mở app *Binance* → *API Management* → *Edit* → dán IP mới vào mục "
-            "*IP Whitelist* → *Save* để bot tiếp tục giao dịch bình thường.\n"
-            "_(Lưu ý: nếu đang có lệnh mở, cắt lỗ `-4%` vẫn đã đặt sẵn trên sàn Binance.)_"
+            "⚠️ *ALERT: WiFi public IP has changed!*\n\n"
+            f"• Old IP: `{last_ip}`\n"
+            f"• New IP: `{current_ip}` _(tap to copy)_\n\n"
+            "👉 *Quick fix (15 seconds):*\n"
+            "Open the *Binance* app → *API Management* → *Edit* → paste the new IP into "
+            "*IP Whitelist* → *Save* so the bot keeps trading normally.\n"
+            "_(Note: any open position already has its `-4%` stop-loss placed on Binance.)_"
         )
         try:
             ok = send_telegram(token, chat_id, msg)
@@ -134,10 +134,10 @@ def main() -> int:
         token, chat_id = load_telegram_cfg()
         if token and chat_id:
             msg = (
-                "✅ *Đã bật tự động theo dõi đổi IP WiFi (5 phút/lần)*\n\n"
-                f"IP công khai hiện tại: `{current_ip}`\n"
-                "_(Chạm vào IP trên để copy nhanh. Khi nào WiFi đổi sang IP khác, "
-                "mình sẽ nhắn báo ngay để bạn cập nhật vào Binance API Whitelist.)_"
+                "✅ *WiFi public-IP watcher enabled (checks every 5 min)*\n\n"
+                f"Current public IP: `{current_ip}`\n"
+                "_(Tap the IP above to copy it. If your WiFi ever gets a different "
+                "IP, I'll message you right away so you can update the Binance API Whitelist.)_"
             )
             ok = send_telegram(token, chat_id, msg)
             log(f"INIT_NOTIFY: sent={ok}")

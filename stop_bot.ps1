@@ -18,4 +18,4 @@ Get-CimInstance Win32_Process | Where-Object {
     Stop-Process -Id $_.ProcessId -Force
 }
 
-Write-Host "Da dung bot Freqtrade chay ngam." -ForegroundColor Yellow
+Write-Host "Freqtrade background bot stopped." -ForegroundColor Yellow

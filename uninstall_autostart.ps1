@@ -7,4 +7,4 @@ $lnkPath = Join-Path ([Environment]::GetFolderPath("Startup")) "FreqtradeCryptoB
 if (Test-Path $lnkPath) {
     Remove-Item -Force $lnkPath
 }
-Write-Host "Da go bo tu khoi dong cung Windows cho Freqtrade." -ForegroundColor Yellow
+Write-Host "Freqtrade auto-start scheduled tasks removed." -ForegroundColor Yellow
