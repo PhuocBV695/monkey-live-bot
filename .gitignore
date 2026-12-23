@@ -1,0 +1,22 @@
+# --- Secrets & runtime state: KHONG BAO GIO push ---
+user_data/config.json
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+user_data/logs/
+
+# --- Environment & data nang ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+user_data/data/
+user_data/backtest_results/
+user_data/hyperopt_results/
+user_data/notebooks/
+*.feather
+
+# --- System ---
+.DS_Store
+Thumbs.db
